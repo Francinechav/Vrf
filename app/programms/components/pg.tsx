@@ -85,7 +85,7 @@ export default function Programs2() {
             {/* IMAGE */}
             <div className="relative">
 
-              <div className="relative h-[300px] sm:h-[380px] md:h-[470px] rounded-[10px] overflow-hidden shadow-2xl">
+              <div className="relative h-[300px] sm:h-[380px] md:h-[470px] rounded-[8px] overflow-hidden shadow-2xl">
 
                 <Image
                   src="/vg.jpg"
@@ -225,7 +225,7 @@ export default function Programs2() {
               {programs.map((program) => (
                 <div
                   key={program.id}
-                  className="bg-white border border-[#DDE5EA] rounded-[10px] overflow-hidden hover:shadow-xl transition duration-300"
+                  className="bg-white border border-[#DDE5EA] rounded-[8px] overflow-hidden hover:shadow-xl transition duration-300"
                 >
 
                   {/* IMAGE */}

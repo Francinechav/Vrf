@@ -1,179 +1,103 @@
+
 import Image from "next/image";
+
+const challenges = [
+  {
+    number: "01",
+    title: "Limited Healthcare Access",
+    description:
+      "Many underserved communities continue to face barriers to affordable and quality healthcare services.",
+  },
+  {
+    number: "02",
+    title: "Access to Justice",
+    description:
+      "Individuals whose rights are violated often struggle to access legal support and adequate protection.",
+  },
+  {
+    number: "03",
+    title: "Structural Inequality",
+    description:
+      "Poverty and discrimination continue to create unequal opportunities and deepen existing inequalities.",
+  },
+];
 
 export default function Challenges() {
   return (
-    <section className="relative bg-[#F7FAFC] py-11 md:py-15 px-4 md:px-6 overflow-hidden">
+    <section className="w-full bg-white py-20 sm:py-24 lg:py-28">
 
-      {/* SOFT BACKGROUND ACCENT */}
-      <div className="absolute top-20 right-0 w-[250px] h-[250px] bg-[#5FAFC2]/10 rounded-full blur-3xl" />
+      <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
 
-      <div className="max-w-6xl mx-auto relative z-10">
+        {/* INTRODUCTION */}
+        <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:gap-16">
 
-        {/* CENTERED HEADER */}
-        <div className="max-w-2xl mx-auto text-center">
+          <div>
+            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#387F91]">
+              The Challenges We Address
+            </span>
 
-          <span className="text-[#5FAFC2] uppercase tracking-[0.18em] font-bold text-[10px]">
-            The Challenges We Face
-          </span>
+            <h2 className="mt-5 max-w-2xl text-4xl font-semibold leading-[1.1] tracking-tight text-[#0B3A4A] sm:text-5xl lg:text-6xl">
+              The barriers are real. So is the need for change.
+            </h2>
+          </div>
 
-          <h2 className="text-2xl md:text-4xl font-semibold text-[#0B3A4A] leading-[1.08] mt-3">
-            Fighting Inequality Through Advocacy, Access and Justice
-          </h2>
+          <p className="max-w-lg text-base leading-[1.8] text-[#626B6E] lg:pb-2">
+            Across Malawi, access to healthcare, legal protection
+            and fundamental rights remains unequal. These challenges
+            affect individuals, families and entire communities,
+            particularly those already facing marginalisation.
+          </p>
+
         </div>
 
-        {/* MAIN GRID */}
-        <div className="grid lg:grid-cols-[0.95fr_1.05fr] gap-8 lg:gap-12 mt-10 items-center">
+        {/* MAIN CONTENT */}
+        <div className="mt-14 grid gap-12 lg:grid-cols-[1fr_0.95fr] lg:items-center lg:gap-20">
 
-          {/* LEFT SIDE */}
-          <div className="relative">
+          {/* IMAGE */}
+          <div className="relative aspect-[5/4] w-full overflow-hidden sm:aspect-[4/3] lg:aspect-[5/4]">
 
-           
-
-            {/* MAIN IMAGE */}
-            <div className="relative h-[300px] sm:h-[360px] md:h-[410px] rounded-[10px] overflow-hidden">
-
-              <Image
-                src="/vc.jpg"
-                alt="Community support"
-                fill
-                className="object-cover"
-              />
-            </div>
-
-
-{/* FLOATING INFO CARD */}
-<div className="absolute bottom-3 right-2 sm:right-3 md:right-[-14px] max-w-[180px] sm:max-w-[200px] overflow-hidden bg-white/60 backdrop-blur-xl px-4 py-3 rounded-[22px] shadow-2xl ">
-
-  <h3 className="text-2xl font-bold text-[#0B3A4A] leading-none">
-    Millions
-  </h3>
-
-  <p className="text-black text-[11px] leading-relaxed mt-2">
-    continue to face barriers to healthcare, legal support and SRHR services.
-  </p>
-
-</div>
-
+            <Image
+              src="/vc.jpg"
+              alt="Community engagement and support"
+              fill
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-cover"
+            />
 
           </div>
- 
-          {/* RIGHT SIDE */}
-          <div className="lg:-translate-y-2">
 
-            <p className="text-[15px] text-gray-600 leading-relaxed">
-              Across Malawi, vulnerable communities continue to experience
-              systemic barriers in accessing healthcare, legal support, and
-              Sexual and Reproductive Health Rights services.
-            </p>
+          {/* CHALLENGE LIST */}
+          <div className="flex flex-col gap-9 sm:gap-11">
 
-            <p className="text-gray-600 text-sm leading-relaxed mt-4">
-              Women, adolescents, and marginalized populations are often excluded
-              from systems designed to protect them. We believe every person
-              deserves dignity, equitable healthcare, and access to justice.
-            </p>
+            {challenges.map((challenge) => (
+              <article
+                key={challenge.number}
+                className="group grid grid-cols-[48px_1fr] gap-4 sm:grid-cols-[60px_1fr] sm:gap-5"
+              >
 
-            {/* CHALLENGE ITEMS */}
-{/* CHALLENGE ITEMS */}
-<div className="space-y-3 mt-6">
+                <span className="pt-1 text-2xl font-light tracking-tight text-[#5FAFC2] sm:text-3xl">
+                  {challenge.number}
+                </span>
 
-  {/* ITEM 1 */}
-  <div className="group flex gap-3 items-start bg-white p-4 rounded-2xl border border-[#DDE5EA] hover:shadow-lg transition duration-300">
+                <div>
+                  <h3 className="text-xl font-semibold tracking-tight text-[#0B3A4A] sm:text-2xl">
+                    {challenge.title}
+                  </h3>
 
-    {/* ICON */}
-    <div className="relative min-w-[44px] h-[44px] rounded-[12px] overflow-hidden shadow-sm">
+                  <p className="mt-3 max-w-md text-sm leading-[1.8] text-[#697477] sm:text-base">
+                    {challenge.description}
+                  </p>
+                </div>
 
-      <Image
-        src="/icong.png"
-        alt="Healthcare"
-        fill
-        className="object-cover"
-      />
+              </article>
+            ))}
 
-    </div>
-
-    {/* TEXT */}
-    <div>
-
-      <h3 className="text-[#0B3A4A] text-[15px] font-semibold">
-        Limited Healthcare Access
-      </h3>
-
-      <p className="text-gray-600 text-xs leading-relaxed mt-1">
-        Many underserved communities continue to struggle with access
-        to affordable healthcare services.
-      </p>
-
-    </div>
-
-  </div>
-
-  {/* ITEM 2 */}
-  <div className="group flex gap-3 items-start bg-[#0B3A4A] p-4 rounded-2xl text-white shadow-xl">
-
-    {/* ICON */}
-    <div className="relative min-w-[44px] h-[44px] rounded-[12px] overflow-hidden shadow-sm border border-white/10">
-
-      <Image
-        src="/iconf.png"
-        alt="Justice"
-        fill
-        className="object-cover"
-      />
-
-    </div>
-
-    {/* TEXT */}
-    <div>
-
-      <h3 className="text-[15px] font-semibold">
-        Access to Justice
-      </h3>
-
-      <p className="text-[#DDE5EA] text-xs leading-relaxed mt-1">
-        Vulnerable individuals often lack legal support when their
-        rights are violated.
-      </p>
-
-    </div>
-
-  </div>
-
-  {/* ITEM 3 */}
-  <div className="group flex gap-3 items-start bg-white p-4 rounded-2xl border border-[#DDE5EA] hover:shadow-lg transition duration-300">
-
-    {/* ICON */}
-    <div className="relative min-w-[44px] h-[44px] rounded-[12px] overflow-hidden shadow-sm">
-
-      <Image
-        src="/iconh.png"
-        alt="Inequality"
-        fill
-        className="object-cover"
-      />
-
-    </div>
-
-    {/* TEXT */}
-    <div>
-
-      <h3 className="text-[#0B3A4A] text-[15px] font-semibold">
-        Structural Inequality
-      </h3>
-
-      <p className="text-gray-600 text-xs leading-relaxed mt-1">
-        Poverty and discrimination continue to deepen inequities
-        across communities.
-      </p>
-
-    </div>
-
-  </div>
-
-</div>
           </div>
 
         </div>
+
       </div>
+
     </section>
   );
 }

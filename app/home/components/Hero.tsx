@@ -1,40 +1,55 @@
+
 import Link from "next/link";
 
 export default function Hero() {
   return (
-    <section className="relative min-h-[68vh] sm:min-h-[76vh] md:min-h-[86vh] flex items-center justify-center text-center px-4">
+    <section className="relative isolate flex min-h-[100svh] w-full items-center overflow-hidden bg-[#0B3A4A]">
 
       {/* Background */}
       <div
-        className="absolute inset-0 bg-cover bg-center"
+        aria-hidden="true"
+        className="absolute inset-0 -z-20 bg-cover bg-center"
         style={{ backgroundImage: "url('/hero_50.jpg')" }}
       />
 
       {/* Overlay */}
-      <div className="absolute inset-0 bg-[#2E5F73]/60" />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-[#0B3A4A]/62"
+      />
 
-      {/* Content */}
-      <div className="relative z-10 max-w-4xl text-white">
+      <div className="mx-auto w-full max-w-6xl py-18 px-6 sm:py-24 lg:px-8">
 
-        <h1 className="text-2xl sm:text-3xl md:text-5xl font-semibold leading-tight mb-4 md:mb-6">
-          Empowering Lives, Protecting Rights
-        </h1>
+        <div className="max-w-3xl text-white">
 
-        <p className="text-base sm:text-lg md:text-xl text-[#DDE5EA] mb-6 md:mb-8">
-          Our Commitment to Human Rights, Health Equity and Justice in Malawi
-        </p>
+          <h1 className="text-4xl font-semibold leading-[1.12] tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">
+            Empowering Lives,
+            <br />
+            Protecting Rights.
+          </h1>
 
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <Link href="/contact">
-          <p className="bg-[#5FAFC2] px-6 py-3 rounded-md font-semibold hover:bg-[#4A9CAE] transition">
-            Get Involved
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">
+            Our commitment to human rights, health equity
+            and justice in Malawi.
           </p>
-          </Link>
-        <Link href="#who">
-          <p className="border border-white px-6 py-3 rounded-md hover:bg-white hover:text-[#0B3A4A] transition">
-            Learn More
-          </p>
-          </Link>
+
+          <div className="mt-9 flex flex-col gap-4 sm:flex-row">
+
+            <Link
+              href="/contact"
+              className="inline-flex min-h-12 items-center justify-center rounded-md bg-[#5FAFC2] px-8 py-3 text-sm font-semibold text-[#0B3A4A] transition-colors hover:bg-white"
+            >
+              Get Involved
+            </Link>
+
+            <Link
+              href="#who"
+              className="inline-flex min-h-12 items-center justify-center rounded-md border border-white/70 px-8 py-3 text-sm font-medium text-white transition-colors hover:bg-white hover:text-[#0B3A4A]"
+            >
+              Learn More
+            </Link>
+
+          </div>
         </div>
       </div>
     </section>

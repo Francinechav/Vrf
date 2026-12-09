@@ -1,10 +1,11 @@
+
 "use client";
 
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -12,191 +13,91 @@ export default function Header() {
 
   const pathname = usePathname();
 
-  const navLink = (path: string) =>
-    pathname === path
-      ? "text-[#5FAFC2]"
-      : "hover:text-[#5FAFC2] transition";
+  const isActive = (path: string) => pathname === path;
+
+  const aboutActive =
+    pathname.startsWith("/about") || pathname === "/team";
+
+  const closeMenu = () => {
+    setMenuOpen(false);
+    setAboutOpen(false);
+  };
+
+const linkStyle = (path: string) =>
+  `px-3 py-2 text-sm transition-colors duration-200 ${
+    isActive(path)
+      ? "font-semibold text-[#0B3A4A]"
+      : "font-medium text-[#52666B] hover:text-[#387F91]"
+  }`;
 
   return (
-    <header className="w-full bg-[#0B3A4A] text-white fixed top-0 left-0 z-50 shadow-md">
-
-      <div className="max-w-7xl mx-auto flex items-center justify-between px-4 md:px-6 py-5 md:py-7">
+<header className="fixed left-0 top-0 z-50 w-full bg-[#FAFAF7] text-[#183B42] shadow-[0_2px_12px_rgba(20,50,55,0.04)]">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8">
 
         {/* LOGO */}
-        <Link href="/" className="flex items-center">
-
-          <Image
-            src="/vrflogo.png"
-            alt="VRF Logo"
-            width={130}
-            height={45}
-            className="object-contain"
-            priority 
-          />
-
+        <Link
+          href="/"
+          onClick={closeMenu}
+          className="relative z-10 flex shrink-0 items-center"
+        >
+<Image
+  src="/vrflogo.png"
+  alt="Vital Rights Foundation"
+  width={140}
+  height={48}
+  priority
+  className="h-auto w-[118px] object-contain brightness-0 opacity-80 sm:w-[140px]"
+/>
         </Link>
 
-        {/* DESKTOP NAV */}
-        <nav className="hidden md:flex items-center gap-8 text-sm font-medium">
+        {/* DESKTOP NAVIGATION */}
+        <nav className="hidden items-center gap-1 lg:flex">
 
-          {/* HOME */}
-          <Link href="/" className={navLink("/")}>
+          <Link href="/" className={linkStyle("/")}>
             Home
           </Link>
 
           {/* ABOUT DROPDOWN */}
-          <div className="relative group">
-
+          <div className="group relative">
             <button
-              className={`flex items-center gap-1 ${
-                pathname.startsWith("/about")
-                  ? "text-[#5FAFC2]"
-                  : "hover:text-[#5FAFC2] transition"
-              }`}
-            >
-              About Us
-              <ChevronDown size={16} />
-            </button>
-
-            {/* DROPDOWN */}
-            <div className="absolute top-full left-0 mt-3 w-52 bg-white text-[#0B3A4A] rounded-2xl shadow-xl border border-[#DDE5EA] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 overflow-hidden">
-
-              <Link
-                href="/about"
-                className={`block px-5 py-3 text-sm hover:bg-[#F7FAFC] ${
-                  pathname === "/about" ? "text-[#5FAFC2]" : ""
-                }`}
-              >
-                Our Story
-              </Link>
-
-              <Link
-                href="/team"
-                className={`block px-5 py-3 text-sm hover:bg-[#F7FAFC] ${
-                  pathname === "/team" ? "text-[#5FAFC2]" : ""
-                }`}
-              >
-                Our Team / Partners
-              </Link>
-
-            </div>
-          </div>
-
-          {/* OTHER LINKS */}
-          <Link href="/programms" className={navLink("/projects")}>
-            What We Do
-          </Link>
-
-          <Link href="/resources" className={navLink("/resources")}>
-            Resources
-          </Link>
-
-          <Link href="/donations" className={navLink("/donations")}>
-            Support Us
-          </Link>
-
-        </nav>
-
-        {/* CTA */}
-        <Link
-          href="/contact"
-          className="hidden md:inline-block bg-[#5FAFC2] px-5 py-2 rounded-md text-sm font-semibold hover:bg-[#4A9CAE] transition"
-        >
-          CONTACT US
-        </Link>
-
-        {/* MOBILE MENU BUTTON */}
-        <button
-          onClick={() => setMenuOpen(true)}
-          className="md:hidden text-white text-2xl"
-        >
-          ☰
-        </button>
-      </div>
-
-      {/* MOBILE SIDEBAR */}
-      <div
-        className={`fixed top-0 right-0 h-full w-[78%] bg-[#0B3A4A] z-50 transform transition-transform duration-300 ${
-          menuOpen ? "translate-x-0" : "translate-x-full"
-        }`}
-      >
-
-        {/* TOP */}
-        <div className="flex justify-between items-center p-5 border-b border-[#2E5F73]">
-
-          <span className="font-semibold">
-            Menu
-          </span>
-
-          <button onClick={() => setMenuOpen(false)}>
-            ✕
-          </button>
-
-        </div>
-
-        {/* MOBILE NAV */}
-        <nav className="flex flex-col p-6 text-base font-medium">
-
-          <Link
-            href="/"
-            onClick={() => setMenuOpen(false)}
-            className={`py-4 border-b border-[#2E5F73] ${
-              pathname === "/" ? "text-[#5FAFC2]" : ""
-            }`}
-          >
-            Home
-          </Link>
-
-          {/* ABOUT MOBILE */}
-          <div className="border-b border-[#2E5F73]">
-
-            <button
-              onClick={() => setAboutOpen(!aboutOpen)}
-              className={`w-full flex items-center justify-between py-4 ${
-                pathname.startsWith("/about")
-                  ? "text-[#5FAFC2]"
-                  : ""
-              }`}
+              type="button"
+              aria-haspopup="true"
+className={`flex items-center gap-1.5 px-3 py-2 text-sm transition-colors duration-200 ${
+  aboutActive
+    ? "font-semibold text-[#0B3A4A]"
+    : "font-medium text-[#52666B] hover:text-[#387F91]"
+}`}
             >
               About Us
 
               <ChevronDown
-                size={18}
-                className={`transition-transform ${
-                  aboutOpen ? "rotate-180" : ""
-                }`}
+                size={15}
+                className="transition-transform duration-200 group-hover:rotate-180"
               />
             </button>
 
-            {/* SUBMENU */}
-            <div
-              className={`overflow-hidden transition-all duration-300 ${
-                aboutOpen ? "max-h-40 pb-3" : "max-h-0"
-              }`}
-            >
-
-              <div className="flex flex-col gap-3 pl-4 text-sm text-[#DDE5EA]">
+            {/* DESKTOP SUBMENU */}
+            <div className="invisible absolute left-0 top-full w-56 translate-y-2 pt-3 opacity-0 transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+              <div className="rounded-xl bg-white p-2 shadow-[0_12px_40px_rgba(20,50,55,0.12)] ring-1 ring-[#E6ECE9]">
 
                 <Link
                   href="/about"
-                  onClick={() => setMenuOpen(false)}
-                  className={
-                    pathname === "/about"
-                      ? "text-[#5FAFC2]"
-                      : ""
-                  }
+                  className={`block rounded-lg px-4 py-3 text-sm transition-colors hover:bg-[#F1F5F2] ${
+                    isActive("/about")
+                      ? "font-semibold text-[#387F91]"
+                      : "text-[#40565B]"
+                  }`}
                 >
                   Our Story
                 </Link>
 
                 <Link
                   href="/team"
-                  onClick={() => setMenuOpen(false)}
-                  className={
-                    pathname === "/team"
-                      ? "text-[#5FAFC2]"
-                      : ""
-                  }
+                  className={`block rounded-lg px-4 py-3 text-sm transition-colors hover:bg-[#F1F5F2] ${
+                    isActive("/team")
+                      ? "font-semibold text-[#387F91]"
+                      : "text-[#40565B]"
+                  }`}
                 >
                   Our Team / Partners
                 </Link>
@@ -205,44 +106,163 @@ export default function Header() {
             </div>
           </div>
 
-          {/* OTHER LINKS */}
+          <Link href="/programms" className={linkStyle("/programms")}>
+            What We Do
+          </Link>
+
+          <Link href="/resources" className={linkStyle("/resources")}>
+            Resources
+          </Link>
+
+          <Link href="/donations" className={linkStyle("/donations")}>
+            Support Us
+          </Link>
+        </nav>
+
+        {/* DESKTOP CTA */}
+        <Link
+          href="/contact"
+          className="hidden items-center justify-center rounded-full bg-[#0B3A4A] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#245A64] lg:inline-flex"
+        >
+          Contact Us
+        </Link>
+
+        {/* MOBILE MENU BUTTON */}
+        <button
+          type="button"
+          onClick={() => {
+            setMenuOpen(!menuOpen);
+            setAboutOpen(false);
+          }}
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-navigation"
+          className="flex h-11 w-11 items-center justify-center rounded-full text-[#0B3A4A] transition-colors  lg:hidden"
+        >
+          {menuOpen ? <X size={21} /> : <Menu size={22} />}
+        </button>
+      </div>
+
+      {/* MOBILE MENU */}
+      <div
+        id="mobile-navigation"
+        aria-hidden={!menuOpen}
+        className={`absolute left-0 right-0 top-full bg-[#FAFAF7] px-5 pb-6 shadow-[0_18px_30px_rgba(20,50,55,0.10)] transition-all duration-200 lg:hidden ${
+          menuOpen
+            ? "visible translate-y-0 opacity-100"
+            : "invisible -translate-y-2 opacity-0 pointer-events-none"
+        }`}
+      >
+        <nav className="mx-auto flex max-w-7xl flex-col gap-1">
+
+          <Link
+            href="/"
+            tabIndex={menuOpen ? 0 : -1}
+            onClick={closeMenu}
+            className={linkStyle("/")}
+          >
+            Home
+          </Link>
+
+          {/* ABOUT MOBILE */}
+          <div>
+            <button
+              type="button"
+              onClick={() => setAboutOpen(!aboutOpen)}
+              aria-expanded={aboutOpen}
+className={`flex w-full items-center justify-between px-3 py-3 text-left text-sm transition-colors duration-200 ${
+  aboutActive
+    ? "font-semibold text-[#0B3A4A]"
+    : "font-medium text-[#52666B] hover:text-[#387F91]"
+}`}
+            >
+              About Us
+
+              <ChevronDown
+                size={17}
+                className={`transition-transform duration-200 ${
+                  aboutOpen ? "rotate-180" : ""
+                }`}
+              />
+            </button>
+
+            {/* MOBILE SUBMENU */}
+            <div
+              className={`grid transition-all duration-200 ${
+                aboutOpen
+                  ? "grid-rows-[1fr] opacity-100"
+                  : "grid-rows-[0fr] opacity-0"
+              }`}
+            >
+              <div className="overflow-hidden">
+                <div className="ml-5 mt-1 flex flex-col gap-1 pl-3">
+
+                  <Link
+                    href="/about"
+                    tabIndex={menuOpen && aboutOpen ? 0 : -1}
+                    onClick={closeMenu}
+className={`px-3 py-2 text-sm transition-colors hover:text-[#387F91] ${
+  isActive("/about")
+    ? "font-semibold text-[#0B3A4A]"
+    : "text-[#718287]"
+}`}
+                  >
+                    Our Story
+                  </Link>
+
+                  <Link
+                    href="/team"
+                    tabIndex={menuOpen && aboutOpen ? 0 : -1}
+                    onClick={closeMenu}
+                    className={`rounded-lg px-4 py-3 text-sm transition-colors hover:bg-white ${
+                      isActive("/team")
+                        ? "font-semibold text-[#387F91]"
+                        : "text-[#52666B]"
+                    }`}
+                  >
+                    Our Team / Partners
+                  </Link>
+
+                </div>
+              </div>
+            </div>
+          </div>
+
           <Link
             href="/programms"
-            onClick={() => setMenuOpen(false)}
-            className={`py-4 border-b border-[#2E5F73] ${
-              pathname === "/projects" ? "text-[#5FAFC2]" : ""
-            }`}
+            tabIndex={menuOpen ? 0 : -1}
+            onClick={closeMenu}
+            className={linkStyle("/programms")}
           >
             What We Do
           </Link>
 
           <Link
             href="/resources"
-            onClick={() => setMenuOpen(false)}
-            className={`py-4 border-b border-[#2E5F73] ${
-              pathname === "/resources" ? "text-[#5FAFC2]" : ""
-            }`}
+            tabIndex={menuOpen ? 0 : -1}
+            onClick={closeMenu}
+            className={linkStyle("/resources")}
           >
             Resources
           </Link>
 
           <Link
             href="/donations"
-            onClick={() => setMenuOpen(false)}
-            className={`py-4 border-b border-[#2E5F73] ${
-              pathname === "/donations" ? "text-[#5FAFC2]" : ""
-            }`}
+            tabIndex={menuOpen ? 0 : -1}
+            onClick={closeMenu}
+            className={linkStyle("/donations")}
           >
             Support Us
           </Link>
 
-          {/* CTA */}
+          {/* CONTACT CTA */}
           <Link
             href="/contact"
-            onClick={() => setMenuOpen(false)}
-            className="mt-6 bg-[#5FAFC2] text-center py-3 rounded-xl font-semibold"
+            tabIndex={menuOpen ? 0 : -1}
+            onClick={closeMenu}
+            className="mt-4 flex min-h-12 items-center justify-center rounded-full bg-[#0B3A4A] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#245A64]"
           >
-            CONTACT US
+            Contact Us
           </Link>
 
         </nav>

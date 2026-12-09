@@ -1,184 +1,241 @@
+
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 
+const approaches = [
+  {
+    number: "01",
+    title: "Legal Empowerment",
+    description:
+      "Supporting individuals and communities with legal knowledge, resources and pathways to access justice.",
+    image: "/iconf.png",
+  },
+  {
+    number: "02",
+    title: "Research & Advocacy",
+    description:
+      "Using research and evidence to influence policy, challenge inequality and amplify the voices of communities.",
+    image: "/iconc.png",
+  },
+  {
+    number: "03",
+    title: "Community Engagement",
+    description:
+      "Working alongside communities to strengthen participation, build awareness and support lasting change.",
+    image: "/icond.png",
+  },
+  {
+    number: "04",
+    title: "Strategic Partnerships",
+    description:
+      "Building meaningful collaborations with organizations and stakeholders to extend our collective impact.",
+    image: "/iconb.png",
+  },
+];
+
 export default function Approach() {
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const active = approaches[activeIndex];
+
   return (
-    <section className="relative bg-white py-8 md:py-14 px-4 md:px-6 overflow-hidden">
+    <section className="w-full bg-[#F3F5F2] py-20 sm:py-24">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
 
-      {/* BACKGROUND GLOW */}
-      <div className="hidden md:block absolute top-0 left-0 w-[220px] h-[220px] bg-[#5FAFC2]/10 blur-3xl rounded-full" />
-      <div className="hidden md:block absolute bottom-0 right-0 w-[180px] h-[180px] bg-[#5FAFC2]/10 blur-3xl rounded-full" />
-
-      <div className="max-w-6xl mx-auto relative z-10">
-
-        {/* SECTION HEADER */}
-        <div className="text-center max-w-xl mx-auto">
-
-          <span className="text-[#5FAFC2] uppercase tracking-[0.16em] text-[10px] font-semibold">
+        {/* Section introduction */}
+        <div className="mb-12 max-w-2xl sm:mb-16">
+          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.15em] text-[#387F91]">
             Our Approach
-          </span>
-
-          <h2 className="text-xl sm:text-2xl md:text-3xl font-semibold text-black leading-tight mt-3">
-            A Holistic and Community Driven Strategy
-          </h2>
-
-          <p className="text-black text-sm md:text-[15px] leading-relaxed mt-3">
-            We combine advocacy, legal empowerment, partnerships, research,
-            and community engagement to create long-term systemic change.
           </p>
 
+          <h2 className="text-3xl font-semibold leading-tight tracking-tight text-[#0B3A4A] sm:text-4xl lg:text-5xl">
+            How we turn commitment into action.
+          </h2>
+
+          <p className="mt-5 max-w-xl text-base leading-7 text-[#52666B]">
+            We bring together different strategies to address the challenges
+            affecting human rights, health equity and justice.
+          </p>
         </div>
 
-<div className="mt-8 md:mt-12 relative">
+        {/* DESKTOP */}
+        <div className="hidden lg:grid lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
 
-  {/* CONNECTING LINE */}
-  <div className="hidden lg:block absolute top-6 left-0 w-full h-[1px] bg-[#D9E4E8]" />
+          <div>
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-[#71868A]">
+              Explore an approach
+            </p>
 
-  {/* THIS WRAPPER IS IMPORTANT */}
-  <div className="flex gap-3 overflow-x-auto pb-2 snap-x snap-mandatory lg:grid lg:grid-cols-4 lg:gap-5 relative z-10 scrollbar-hide">
-          
-{/* ITEM 1 */}
-<div className="min-w-[220px] sm:min-w-[240px] lg:min-w-0 text-center group relative bg-white lg:bg-transparent border border-[#E7EDF0] lg:border-0 p-4 rounded-2xl lg:rounded-none snap-start shadow-sm lg:shadow-none transition duration-300 hover:-translate-y-1">
+            <div>
+              {approaches.map((approach, index) => {
+                const isActive = activeIndex === index;
 
-  <div className="relative mx-auto w-fit">
+                return (
+                  <button
+                    key={approach.number}
+                    type="button"
+                    onClick={() => setActiveIndex(index)}
+                    aria-pressed={isActive}
+                    className={`flex w-full items-center gap-5 px-5 py-6 text-left transition-colors duration-200 ${
+                      isActive
+                        ? "bg-[#0B3A4A] text-white"
+                        : "text-[#52666B] hover:bg-white hover:text-[#0B3A4A]"
+                    }`}
+                  >
+                    <span
+                      className={`text-sm ${
+                        isActive ? "text-[#8BC7D2]" : "text-[#829397]"
+                      }`}
+                    >
+                      {approach.number}
+                    </span>
 
-    {/* ICON */}
-    <div className="relative w-11 h-11 rounded-full overflow-hidden shadow-sm group-hover:scale-105 transition duration-300">
+                    <span className="flex-1 text-lg font-medium">
+                      {approach.title}
+                    </span>
 
-      <Image
-        src="/iconf.png"
-        alt="Legal Empowerment"
-        fill
-        className="object-cover"
-      />
+                    <svg
+                      className={`h-5 w-5 transition-transform ${
+                        isActive ? "translate-x-1 text-[#8BC7D2]" : ""
+                      }`}
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.7"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 12h14m-6-6 6 6-6 6" />
+                    </svg>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
 
-    </div>
+          {/* Content panel */}
+          <div
+            className="relative flex min-h-[390px] flex-col justify-between bg-[#0B3A4A] p-10 text-white"
+            aria-live="polite"
+          >
+            <div className="flex items-start justify-between gap-6">
+              <span className="text-sm font-medium tracking-widest text-[#8BC7D2]">
+                {active.number} / 04
+              </span>
 
-    {/* NUMBER */}
-    <div className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-[#081F28] border border-[#5FAFC2] flex items-center justify-center text-[9px] font-semibold text-white">
-      01
-    </div>
+              <div className="relative h-28 w-28 shrink-0">
+                <Image
+                  src={active.image}
+                  alt=""
+                  fill
+                  sizes="112px"
+                  className="object-contain"
+                />
+              </div>
+            </div>
 
-  </div>
+            <div key={active.number} className="mt-10 max-w-lg">
+              <h3 className="text-3xl font-semibold leading-tight">
+                {active.title}
+              </h3>
 
-  <h3 className="text-black text-[15px] font-semibold mt-3">
-    Legal Empowerment
-  </h3>
+              <p className="mt-5 max-w-md text-base leading-7 text-white/85">
+                {active.description}
+              </p>
+            </div>
 
-  <p className="text-[#5C6F79] text-xs leading-relaxed mt-2 max-w-[190px] mx-auto">
-    Supporting communities with legal knowledge and access to justice.
-  </p>
+            <div className="mt-10 flex gap-2">
+              {approaches.map((approach, index) => (
+                <span
+                  key={approach.number}
+                  className={`h-1 transition-all duration-300 ${
+                    index === activeIndex
+                      ? "w-10 bg-[#5FAFC2]"
+                      : "w-5 bg-white/30"
+                  }`}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
 
-</div>
+        {/* MOBILE AND TABLET */}
+        <div className="space-y-3 lg:hidden">
+          <p className="mb-5 text-sm font-medium text-[#52666B]">
+            Select an approach to explore how we work.
+          </p>
 
-{/* ITEM 2 */}
-<div className="min-w-[220px] sm:min-w-[240px] lg:min-w-0 text-center group relative bg-white lg:bg-transparent border border-[#E7EDF0] lg:border-0 p-4 rounded-2xl lg:rounded-none snap-start shadow-sm lg:shadow-none transition duration-300 hover:-translate-y-1">
+          {approaches.map((approach, index) => {
+            const isActive = activeIndex === index;
 
-  <div className="relative mx-auto w-fit">
+            return (
+              <div key={approach.number}>
+                <button
+                  type="button"
+                  onClick={() => setActiveIndex(isActive ? -1 : index)}
+                  aria-expanded={isActive}
+                  aria-controls={`approach-content-${index}`}
+                  className={`flex min-h-[72px] w-full items-center gap-4 px-5 py-5 text-left transition-colors ${
+                    isActive
+                      ? "bg-[#0B3A4A] text-white"
+                      : "bg-white text-[#0B3A4A] hover:bg-[#E8EFEC]"
+                  }`}
+                >
+                  <span
+                    className={`text-sm ${
+                      isActive ? "text-[#8BC7D2]" : "text-[#829397]"
+                    }`}
+                  >
+                    {approach.number}
+                  </span>
 
-    {/* ICON */}
-    <div className="relative w-11 h-11 rounded-full overflow-hidden shadow-sm group-hover:scale-105 transition duration-300">
+                  <span className="flex-1 text-base font-semibold sm:text-lg">
+                    {approach.title}
+                  </span>
 
-      <Image
-        src="/iconc.png"
-        alt="Research"
-        fill
-        className="object-cover"
-      />
+                  <svg
+                    className={`h-5 w-5 shrink-0 transition-transform duration-200 ${
+                      isActive ? "rotate-180 text-[#8BC7D2]" : ""
+                    }`}
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    aria-hidden="true"
+                  >
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </button>
 
-    </div>
+                {isActive && (
+                  <div
+                    id={`approach-content-${index}`}
+                    className="bg-[#0B3A4A] px-5 pb-7 pt-3 text-white"
+                  >
+                    <div className="flex items-center justify-between gap-5">
+                      <p className="max-w-sm text-sm leading-7 text-white/90 sm:text-base">
+                        {approach.description}
+                      </p>
 
-    {/* NUMBER */}
-    <div className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-[#081F28] border border-[#5FAFC2] flex items-center justify-center text-[9px] font-semibold text-white">
-      02
-    </div>
-
-  </div>
-
-  <h3 className="text-black text-[15px] font-semibold mt-3">
-    Research & Advocacy
-  </h3>
-
-  <p className="text-[#5C6F79] text-xs leading-relaxed mt-2 max-w-[190px] mx-auto">
-    Using evidence-based advocacy to influence policy and amplify voices.
-  </p>
-
-</div>
-
-{/* ITEM 3 */}
-<div className="min-w-[220px] sm:min-w-[240px] lg:min-w-0 text-center group relative bg-white lg:bg-transparent border border-[#E7EDF0] lg:border-0 p-4 rounded-2xl lg:rounded-none snap-start shadow-sm lg:shadow-none transition duration-300 hover:-translate-y-1">
-
-  <div className="relative mx-auto w-fit">
-
-    {/* ICON */}
-    <div className="relative w-11 h-11 rounded-full overflow-hidden shadow-sm group-hover:scale-105 transition duration-300">
-
-      <Image
-        src="/icond.png"
-        alt="Community"
-        fill
-        className="object-cover"
-      />
-
-    </div>
-
-    {/* NUMBER */}
-    <div className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-[#081F28] border border-[#5FAFC2] flex items-center justify-center text-[9px] font-semibold text-white">
-      03
-    </div>
-
-  </div>
-
-  <h3 className="text-black text-[15px] font-semibold mt-3">
-    Community Engagement
-  </h3>
-
-  <p className="text-[#5C6F79] text-xs leading-relaxed mt-2 max-w-[190px] mx-auto">
-    Empowering communities to advocate for their wellbeing and rights.
-  </p>
-
-</div>
-
-{/* ITEM 4 */}
-<div className="min-w-[220px] sm:min-w-[240px] lg:min-w-0 text-center group relative bg-white lg:bg-transparent border border-[#E7EDF0] lg:border-0 p-4 rounded-2xl lg:rounded-none snap-start shadow-sm lg:shadow-none transition duration-300 hover:-translate-y-1">
-
-  <div className="relative mx-auto w-fit">
-
-    {/* ICON */}
-    <div className="relative w-11 h-11 rounded-full overflow-hidden shadow-sm group-hover:scale-105 transition duration-300">
-
-      <Image
-        src="/iconb.png"
-        alt="Partnerships"
-        fill
-        className="object-cover"
-      />
-
-    </div>
-
-    {/* NUMBER */}
-    <div className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-[#081F28] border border-[#5FAFC2] flex items-center justify-center text-[9px] font-semibold text-white">
-      04
-    </div>
-
-  </div>
-
-  <h3 className="text-black text-[15px] font-semibold mt-3">
-    Strategic Partnerships
-  </h3>
-
-  <p className="text-[#5C6F79] text-xs leading-relaxed mt-2 max-w-[190px] mx-auto">
-    Collaborating with organizations to strengthen impact and reach.
-  </p>
-
-</div>
-
+                      <div className="relative h-16 w-16 shrink-0 sm:h-20 sm:w-20">
+                        <Image
+                          src={approach.image}
+                          alt=""
+                          fill
+                          sizes="80px"
+                          className="object-contain"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+            );
+          })}
         </div>
 
       </div>
-      </div>
-
     </section>
   );
 }

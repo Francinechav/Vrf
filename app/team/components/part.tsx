@@ -105,7 +105,7 @@ export default function PartnersSection() {
       {/* PARTNER CTA */}
 <div className="max-w-4xl mx-auto px-5 md:px-8 lg:px-14 mt-16">
 
-  <div className="rounded-[28px] border border-[#E7EDF0] bg-[#F8FAFB] px-6 py-10 md:px-12 md:py-14 text-center">
+  <div className="rounded-[12px] border border-[#E7EDF0] bg-[#F8FAFB] px-6 py-10 md:px-12 md:py-14 text-center">
 
     <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#5FAFC2]">
 
