@@ -1,115 +1,59 @@
 
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { motion, MotionConfig } from "framer-motion";
-
-const textReveal = {
-  hidden: {
-    opacity: 0,
-    y: 24,
-  },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 2.65,
-      ease: [0.22, 1, 0.36, 1] as const,
-    },
-  },
-};
-
-const buttonReveal = {
-  hidden: {
-    opacity: 0,
-    y: 18,
-  },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 2.65,
-      ease: [0.22, 1, 0.36, 1] as const,
-    },
-  },
-};
 
 export default function Hero() {
   return (
     <MotionConfig reducedMotion="user">
-      <section className="relative isolate flex min-h-[100svh] w-full items-center overflow-hidden bg-[#0B3A4A]">
+      <section className="relative flex min-h-[100svh] items-center justify-center overflow-hidden bg-[#0B3A4A]">
 
-        {/* ANIMATED BACKGROUND */}
+        {/* Background image */}
+        <Image
+          src="/hero_50.jpg"
+          alt="Vital Rights Foundation"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+
+        {/* Image overlay */}
+        <div className="absolute inset-0 bg-[#102E35]/55" />
+
+        {/* Content */}
         <motion.div
-          aria-hidden="true"
-          className="absolute inset-0 -z-20 bg-cover bg-center"
-          style={{ backgroundImage: "url('/hero_50.jpg')" }}
-          initial={{ scale: 1.08 }}
-          animate={{ scale: 1 }}
-          transition={{
-            duration: 12,
-            ease: "easeOut",
-          }}
-        />
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1.65 }}
+          className="relative z-10 mx-auto w-full max-w-4xl px-5 pb-12 pt-28 text-center sm:px-8 sm:pt-32"
+        >
 
-        {/* OVERLAY */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-[#0B3A4A]/62"
-        />
+<h1 className="text-[2.6rem] font-medium leading-[1.15] tracking-[-0.035em] text-white sm:text-[3.2rem] lg:text-[3.65rem]">
+  Advancing Rights,
+  <span className="mt-1 block font-serif text-[1.08em] font-normal italic tracking-[-0.045em]">
+    Improving Lives.
+  </span>
+</h1>
 
-        <div className="mx-auto w-full max-w-6xl px-6 py-18 sm:py-24 lg:px-8">
 
-          {/* HERO CONTENT */}
-          <motion.div
-            className="max-w-3xl text-white"
-            initial="hidden"
-            animate="visible"
-          >
+          <p className="mx-auto mt-6 max-w-2xl text-sm leading-7 text-white/85 sm:text-base">
+            Working towards a Malawi where everyone can enjoy
+            their human rights, access quality healthcare and
+            live with dignity.
+          </p>
 
-            {/* HEADING */}
-            <motion.h1
-              variants={textReveal}
-              className="text-4xl font-semibold leading-[1.12] tracking-tight sm:text-5xl md:text-6xl lg:text-7xl"
+          <div className="mt-9">
+            <Link
+              href="/about"
+              className="inline-flex items-center rounded-md bg-[#387F91] px-7 py-3.5 text-sm font-semibold text-white transition-colors duration-300 hover:bg-[#2D6D7D]"
             >
-              Empowering Lives,
-              <br />
-              Protecting Rights.
-            </motion.h1>
-
-            {/* DESCRIPTION */}
-            <motion.p
-              variants={textReveal}
-              transition={{ delay: 0.25 }}
-              className="mt-6 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg"
-            >
-              Our commitment to human rights, health equity
-              and justice in Malawi.
-            </motion.p>
-
-            {/* BUTTONS */}
-            <motion.div
-              variants={buttonReveal}
-              transition={{ delay: 0.5 }}
-              className="mt-9 flex flex-col gap-4 sm:flex-row"
-            >
-              <Link
-                href="/contact"
-                className="inline-flex min-h-12 items-center justify-center rounded-md bg-[#5FAFC2] px-8 py-3 text-sm font-semibold text-[#0B3A4A] transition-colors duration-200 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-              >
-                Get Involved
-              </Link>
-
-              <Link
-                href="#who"
-                className="inline-flex min-h-12 items-center justify-center rounded-md border border-white/70 px-8 py-3 text-sm font-medium text-white transition-colors duration-200 hover:bg-white hover:text-[#0B3A4A] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-              >
-                Learn More
-              </Link>
-            </motion.div>
-
-          </motion.div>
-        </div>
+              Discover Our Work
+            </Link>
+          </div>
+        </motion.div>
       </section>
     </MotionConfig>
   );

@@ -102,9 +102,9 @@ export default function RootLayout({
         <Header />
 
         {/* MAIN CONTENT */}
-        <main className="flex-1 pt-18">
-          {children}
-        </main>
+<main className="flex-1">
+  {children}
+</main>
 
         {/* FOOTER */}
         <Footer />

@@ -5,13 +5,27 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import {
+  useScroll,
+  useMotionValueEvent,
+} from "framer-motion";
 import { ChevronDown, Menu, X } from "lucide-react";
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [aboutOpen, setAboutOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
 
   const pathname = usePathname();
+  const { scrollY } = useScroll();
+
+  const isHome = pathname === "/";
+  const isTransparent = isHome && !isScrolled && !menuOpen;
+  const lightHeader = !isTransparent;
+
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    setIsScrolled(latest > 40);
+  });
 
   const isActive = (path: string) => pathname === path;
 
@@ -23,15 +37,25 @@ export default function Header() {
     setAboutOpen(false);
   };
 
-const linkStyle = (path: string) =>
-  `px-3 py-2 text-sm transition-colors duration-200 ${
-    isActive(path)
-      ? "font-semibold text-[#0B3A4A]"
-      : "font-medium text-[#52666B] hover:text-[#387F91]"
-  }`;
+  const linkStyle = (path: string) =>
+    `px-3 py-2 text-sm transition-colors duration-200 ${
+      isActive(path)
+        ? lightHeader
+          ? "font-semibold text-[#0B3A4A]"
+          : "font-semibold text-white"
+        : lightHeader
+          ? "font-medium text-[#52666B] hover:text-[#387F91]"
+          : "font-medium text-white/80 hover:text-white"
+    }`;
 
   return (
-<header className="fixed left-0 top-0 z-50 w-full bg-[#FAFAF7] text-[#183B42] shadow-[0_2px_12px_rgba(20,50,55,0.04)]">
+    <header
+      className={`fixed left-0 top-0 z-50 w-full transition-all duration-300 ${
+        isTransparent
+          ? "bg-transparent text-white shadow-none"
+          : "bg-[#FAFAF7] text-[#183B42] shadow-[0_2px_12px_rgba(20,50,55,0.04)]"
+      }`}
+    >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8">
 
         {/* LOGO */}
@@ -40,14 +64,17 @@ const linkStyle = (path: string) =>
           onClick={closeMenu}
           className="relative z-10 flex shrink-0 items-center"
         >
-<Image
-  src="/vrflogo.png"
-  alt="Vital Rights Foundation"
-  width={140}
-  height={48}
-  priority
-  className="h-auto w-[118px] object-contain brightness-0 opacity-80 sm:w-[140px]"
-/>
+          <Image
+            src="/vrflogo.png"
+            alt="Vital Rights Foundation"
+            width={160}
+            height={60}
+            className={`transition-all duration-300 ${
+              isTransparent ? "" : "brightness-0 opacity-80"
+            }`}
+            style={{ height: "auto" }}
+            priority
+          />
         </Link>
 
         {/* DESKTOP NAVIGATION */}
@@ -62,11 +89,15 @@ const linkStyle = (path: string) =>
             <button
               type="button"
               aria-haspopup="true"
-className={`flex items-center gap-1.5 px-3 py-2 text-sm transition-colors duration-200 ${
-  aboutActive
-    ? "font-semibold text-[#0B3A4A]"
-    : "font-medium text-[#52666B] hover:text-[#387F91]"
-}`}
+              className={`flex items-center gap-1.5 px-3 py-2 text-sm transition-colors duration-200 ${
+                aboutActive
+                  ? lightHeader
+                    ? "font-semibold text-[#0B3A4A]"
+                    : "font-semibold text-white"
+                  : lightHeader
+                    ? "font-medium text-[#52666B] hover:text-[#387F91]"
+                    : "font-medium text-white/80 hover:text-white"
+              }`}
             >
               About Us
 
@@ -137,7 +168,11 @@ className={`flex items-center gap-1.5 px-3 py-2 text-sm transition-colors durati
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           aria-expanded={menuOpen}
           aria-controls="mobile-navigation"
-          className="flex h-11 w-11 items-center justify-center rounded-full text-[#0B3A4A] transition-colors  lg:hidden"
+          className={`flex h-11 w-11 items-center justify-center rounded-full transition-colors lg:hidden ${
+            lightHeader
+              ? "text-[#0B3A4A]"
+              : "text-white"
+          }`}
         >
           {menuOpen ? <X size={21} /> : <Menu size={22} />}
         </button>
@@ -150,7 +185,7 @@ className={`flex items-center gap-1.5 px-3 py-2 text-sm transition-colors durati
         className={`absolute left-0 right-0 top-full bg-[#FAFAF7] px-5 pb-6 shadow-[0_18px_30px_rgba(20,50,55,0.10)] transition-all duration-200 lg:hidden ${
           menuOpen
             ? "visible translate-y-0 opacity-100"
-            : "invisible -translate-y-2 opacity-0 pointer-events-none"
+            : "invisible pointer-events-none -translate-y-2 opacity-0"
         }`}
       >
         <nav className="mx-auto flex max-w-7xl flex-col gap-1">
@@ -170,11 +205,11 @@ className={`flex items-center gap-1.5 px-3 py-2 text-sm transition-colors durati
               type="button"
               onClick={() => setAboutOpen(!aboutOpen)}
               aria-expanded={aboutOpen}
-className={`flex w-full items-center justify-between px-3 py-3 text-left text-sm transition-colors duration-200 ${
-  aboutActive
-    ? "font-semibold text-[#0B3A4A]"
-    : "font-medium text-[#52666B] hover:text-[#387F91]"
-}`}
+              className={`flex w-full items-center justify-between px-3 py-3 text-left text-sm transition-colors duration-200 ${
+                aboutActive
+                  ? "font-semibold text-[#0B3A4A]"
+                  : "font-medium text-[#52666B] hover:text-[#387F91]"
+              }`}
             >
               About Us
 
@@ -201,11 +236,11 @@ className={`flex w-full items-center justify-between px-3 py-3 text-left text-sm
                     href="/about"
                     tabIndex={menuOpen && aboutOpen ? 0 : -1}
                     onClick={closeMenu}
-className={`px-3 py-2 text-sm transition-colors hover:text-[#387F91] ${
-  isActive("/about")
-    ? "font-semibold text-[#0B3A4A]"
-    : "text-[#718287]"
-}`}
+                    className={`px-3 py-2 text-sm transition-colors hover:text-[#387F91] ${
+                      isActive("/about")
+                        ? "font-semibold text-[#0B3A4A]"
+                        : "text-[#718287]"
+                    }`}
                   >
                     Our Story
                   </Link>
@@ -214,10 +249,10 @@ className={`px-3 py-2 text-sm transition-colors hover:text-[#387F91] ${
                     href="/team"
                     tabIndex={menuOpen && aboutOpen ? 0 : -1}
                     onClick={closeMenu}
-                    className={`rounded-lg px-4 py-3 text-sm transition-colors hover:bg-white ${
+                    className={`px-3 py-2 text-sm transition-colors hover:text-[#387F91] ${
                       isActive("/team")
-                        ? "font-semibold text-[#387F91]"
-                        : "text-[#52666B]"
+                        ? "font-semibold text-[#0B3A4A]"
+                        : "text-[#718287]"
                     }`}
                   >
                     Our Team / Partners
